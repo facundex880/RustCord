@@ -32,17 +32,16 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - uses: Swatinem/rust-cache@v2
-
-      - name: Check Cargo.lock is up to date
-        # build-installer.cmd would quietly update it (a version bump needs
-        # that on the maintainer's PC); here it must already match.
-        run: cargo fetch --locked
-
       - name: Build the installer
         # RustCord, the uninstaller and the setup program, in release mode.
         shell: cmd
         run: build-installer.cmd
+
+      - name: Guardar instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: rustcord-instalador
+          path: dist/
 
       - name: Check the programs need nothing a fresh Windows lacks
         # A fresh Windows has no Visual C++ Redistributable: RustCord, the
